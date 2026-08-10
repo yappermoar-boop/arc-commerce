@@ -1,0 +1,33 @@
+{
+  "name": "arc-commerce",
+  "version": "1.0.0",
+  "description": "USDC payment integration and agent credit purchasing checkout platform for the Arc blockchain ecosystem by Circle.",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "arc-commerce": "./bin/arc-commerce.js"
+  },
+  "scripts": {
+    "start": "node src/server/app.js",
+    "cli": "node bin/arc-commerce.js",
+    "test": "node tests/run-all.js"
+  },
+  "keywords": [
+    "arc",
+    "circle",
+    "usdc",
+    "agentic-commerce",
+    "checkout",
+    "payments",
+    "credits",
+    "webhooks"
+  ],
+  "author": "Circle / Arc Community",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2"
+  }
+}

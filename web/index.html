@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arc Commerce • USDC Agent Credits Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-badge">
+        <span class="logo-glow"></span>
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v12M15 9.5c0-1.5-1.5-2.5-3-2.5s-3 1-3 2.5c0 3 6 1.5 6 4.5 0 1.5-1.5 2.5-3 2.5s-3-1-3-2.5"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">ARC <span class="badge-circle">COMMERCE</span></h1>
+        <p class="brand-subtitle">Circle USDC Payment Flow • Arc Agent Credits</p>
+      </div>
+    </div>
+
+    <!-- Active User & Credits -->
+    <div class="user-pill">
+      <span class="pulse-dot"></span>
+      <span id="header-user-addr">0xDemo...User</span>
+      <span class="credit-tag" id="header-credit-val">0 Credits</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <div class="pill-highlight">⚡ Circle USDC • Arc Layer-1 Stablecoin Native</div>
+        <h2>Autonomous Agent Credit Store & Checkout</h2>
+        <p>
+          Purchase compute, API tokens, and priority settlement for your AI agents using Circle USDC on the Arc blockchain network.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pricing Cards Grid -->
+    <section class="packages-section">
+      <h3 class="section-title">Select Credit Package</h3>
+      <div class="packages-grid" id="packages-container">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- Interactive Checkout Modal / Pane -->
+    <section id="checkout-section" class="card mt-4" style="display: none;">
+      <div class="card-header">
+        <div>
+          <h3>💳 Active USDC Checkout Session</h3>
+          <p class="text-muted" id="checkout-session-subtitle">Session ID: cs_...</p>
+        </div>
+        <span class="badge yellow" id="checkout-status-badge">Awaiting Payment</span>
+      </div>
+
+      <div class="checkout-details-grid">
+        <div class="detail-item">
+          <span class="lbl">Package</span>
+          <span class="val" id="checkout-pkg-name">Pro Agent Pack</span>
+        </div>
+        <div class="detail-item">
+          <span class="lbl">Amount Due</span>
+          <span class="val price" id="checkout-pkg-price">20.00 USDC</span>
+        </div>
+        <div class="detail-item">
+          <span class="lbl">Credits to Receive</span>
+          <span class="val credits" id="checkout-pkg-credits">+2,500 Credits</span>
+        </div>
+        <div class="detail-item">
+          <span class="lbl">Deposit Address (Arc)</span>
+          <span class="val mono" id="checkout-deposit-addr">0x...</span>
+        </div>
+      </div>
+
+      <div class="checkout-actions mt-3">
+        <button class="btn btn-gradient btn-lg" id="btn-simulate-pay">
+          ⚡ Simulate Instant USDC Payment (Circle Webhook)
+        </button>
+      </div>
+
+      <div id="checkout-result" class="mt-3"></div>
+    </section>
+
+    <!-- Agent Activity & Credit Usage Simulator -->
+    <section class="card mt-4">
+      <div class="card-header">
+        <div>
+          <h3>🤖 AI Agent Credit Consumption Simulator</h3>
+          <p class="text-muted">Simulate your AI agent spending credits on tasks (LLM tokens, on-chain execution, data indexing).</p>
+        </div>
+        <button class="btn btn-primary" id="btn-consume-credit">
+          Run Agent Task (-50 Credits)
+        </button>
+      </div>
+
+      <!-- Transaction Ledger History -->
+      <div class="ledger-table-wrapper">
+        <h4>Recent Credit Activity</h4>
+        <div class="ledger-list" id="ledger-history">
+          <div class="empty-state">No credit transactions yet. Purchase a package above!</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Arc Commerce • Powered by Circle USDC & Arc Network</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
